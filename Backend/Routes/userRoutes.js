@@ -13,6 +13,7 @@ const {
   getCart,
  updateCartItemQuantity,
  saveAddrress,
+ authMiddleware,
   
 } = require("../Controller/userController");
 
@@ -23,8 +24,8 @@ const { protect, resetPassword, } = require("../middlewares/authMiddleware");
 const router = express.Router();
 
 
-router.post('/register', registerUser);
-router.post('/login', loginUser);
+router.post('/register',registerUser);
+router.post('/login',loginUser);
 router.get("/getWishlist", protect, getWishlist);
 router.get("/getCart", protect, getCart);
 router.put("/wishlist/:productId", protect, toggleWishlist);
@@ -41,4 +42,17 @@ router.post("/sellerRequest", protect, requestSeller);
 router.get("/orders/myorders", protect, getMyOrders);
 router.post('/reset-password/:token', resetPassword);
 router.put("/updateCartItem/:itemId", protect, updateCartItemQuantity);
+
+// router.get("/secure-data", protect, (req, res) => {
+//   res.json({
+//     success: true,
+//     message: "You have access to secure data!",
+//     user: req.user, // this comes from protect middleware
+//   });
+// });
+router.get("/secure-data", protect, (req, res) => {
+  res.json({ success: true, message: "You have access!", user: req.user });
+});
+
+
 module.exports = router;

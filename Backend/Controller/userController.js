@@ -5,6 +5,18 @@ const Order = require("../Model/orderModel");
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "7d" });
 };
+const authMiddleware = (req, res, next) => {
+  const token = req.header("Authorization")?.split(" ")[1]; // "Bearer <token>"
+  if (!token) return res.status(401).json({ message: "No token, access denied" });
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = decoded; // contains userId (and role if you include it)
+    next();
+  } catch (err) {
+    return res.status(401).json({ message: "Invalid or expired token" });
+  }
+};
 
 const registerUser = async (req, res) => {
   try {
@@ -228,21 +240,59 @@ const getUserProfile = async (req, res) => {
     }
 };
 
-const updateUserProfile=async(req,res)=>{
-    const user=await User.findById(req.user._id);
-    if(user){
-        user.username=req.body.username||user.username;
-        user.email=req.body.email||user.email;
-        if(req.body.password){
-            user.password=req.body.password;
+// const updateUserProfile=async(req,res)=>{
+//     const user=await User.findById(req.user._id);
+//     if(user){
+//         user.username=req.body.username||user.username;
+//         user.email=req.body.email||user.email;
+//         if(req.body.password){
+//             user.password=req.body.password;
 
-        }
-        const updatedUser=await user.save();
-        res.json({message:"Profile updated",user:updatedUser})
-    }else{
-        res.status(404).json({message:"Message not found"});
+//         }
+//         const updatedUser=await user.save();
+//         res.json({message:"Profile updated",user:updatedUser})
+//     }else{
+//         res.status(404).json({message:"Message not found"});
+//     }
+// }
+const updateUserProfile= async (req, res) => {
+  try {
+    const { name, email, phone } = req.body;
+    const user = await User.findById(req.user.id);
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
     }
-}
+
+    // Update name + email if provided
+    if (name) user.username = name; 
+    if (email) user.email = email;
+
+    // If phone is provided, update/add in savedAddresses
+    if (phone) {
+      if (user.savedAddresses.length > 0) {
+        // Update first saved address phone
+        user.savedAddresses[0].phone = phone;
+      } else {
+        // Create a new saved address with only phone
+        user.savedAddresses.push({
+          addressLine1: "Update address", // placeholder
+          city: "Update city",
+          state: "Update state",
+          postalCode: "000000",
+          country: "Update country",
+          phone,
+        });
+      }
+    }
+
+    await user.save();
+    res.json(user);
+  } catch (error) {
+    console.error("Error updating profile:", error);
+    res.status(500).json({ message: "Server error" });
+  }
+};
 
 const removeFromWishlist = async (req, res) => {
   try {
@@ -368,4 +418,4 @@ const saveAddrress = async (req, res) => {
   }
 };
 
-module.exports = { registerUser, loginUser,toggleWishlist,addToCart,requestSeller,removeFromCart,updateCartItem,updateUserProfile,getUserProfile,getWishlist,removeFromWishlist,getCart,updateCartItemQuantity,saveAddrress };
+module.exports = { registerUser, loginUser,toggleWishlist,addToCart,requestSeller,removeFromCart,updateCartItem,updateUserProfile,getUserProfile,getWishlist,removeFromWishlist,getCart,updateCartItemQuantity,saveAddrress,authMiddleware };

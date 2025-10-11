@@ -1,6 +1,6 @@
 const express=require("express");
 const {protect,isAdmin,isProductOwnerOrAdmin}=require('../middlewares/authMiddleware');
-const{approveSeller,rejectSeller,banUser,unBanUser,getPendingSellerRequests,getAllOrders,getAllUsers,getAdminProducts,products}=require('../Controller/adminController');
+const{approveSeller,rejectSeller,banUser,unBanUser,getPendingSellerRequests,getAllOrders,cancelOrder,getAllUsers,getAdminProducts,products}=require('../Controller/adminController');
 const{deleteProduct,updateProduct,getAllProducts}=require("../Controller/productController");
 
 const router=express.Router();
@@ -11,6 +11,8 @@ router.put('/ban/:id',protect,isAdmin,banUser);
 router.put('/unban/:id',protect,isAdmin,unBanUser);
 router.put('/getAllProduct/:id',protect,isAdmin,getAllProducts);
 router.get('/getAllOrders',protect,isAdmin,getAllOrders);
+router.put('/cancelOrder/:orderId',protect,isAdmin,cancelOrder);
+
 
 router.delete('/deleteProduct/:id',protect,isAdmin,deleteProduct);
 

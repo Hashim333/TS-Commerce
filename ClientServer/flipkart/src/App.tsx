@@ -20,8 +20,18 @@ import axios from 'axios';
 import ImageCarousel from './Components/commonForAll/ImageCarousel';
 import OrderProcess from './Components/user/OrderProcess';
 import OrderDetails from './Components/user/OrderDetails';
+import ManageOrders from './Components/seller/ManageOrders';
+import Profile from './Components/commonForAll/Profile';
+import ProfileInfo from './Components/commonForAll/ProfileInfo';
+import ProfileOrders from './Components/commonForAll/ProfileOrders';
+import ProfileContact from './Components/commonForAll/ProfileContact';
+import MyProducts from './Components/seller/MyProduct';
+import { Checkout } from './Components/user/Checkout';
+import ContactUs from './Components/commonForAll/ContactUs';
+import AdminMessages from './Components/admin/AdminMessages';
 type Product = {
   _id: string;
+  product:string;
   name: string;
   brand: string;
   price: number;
@@ -41,6 +51,7 @@ const sampleImages = [
 function App() {
     const [products, setProducts] = useState<Product[]>([]);
      const [user, setUser] = useState<User | null>(null);
+     const [wishlist, setWishlist] = useState<string[]>([]);
    const fetchUser = async () => {
     try {
       const res = await axios.get('http://localhost:5000/api/users/profile', {
@@ -73,7 +84,7 @@ function App() {
             const res = await axios.get('http://localhost:5000/api/users/getCart', {
               headers: { Authorization: `Bearer ${localStorage.getItem('authToken')}` }
             });
-            // console.log(res.data.cart);
+            console.log(localStorage.getItem('authToken'));
             
             setItems(res.data.cart);
           } catch (err) {
@@ -83,10 +94,32 @@ function App() {
         useEffect(() => {
   fetchCart();
 }, []);
-useEffect(() => {
-  fetchUser();
-  fetchCart();
-}, []);
+ // ---------------- FETCH WISHLIST ----------------
+  const fetchWishlist = async () => {
+    try {
+      const token = localStorage.getItem('authToken');
+      const res = await axios.get<{ wishlist: Product[] }>(
+        'http://localhost:5000/api/users/getWishlist',
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      setWishlist(res.data.wishlist.map((item) => item.product));
+      console.log("Wishlist Product IDs:", res.data.wishlist.map(item => item.product));
+    } catch (err) {
+      console.error('Fetch wishlist error', err);
+    }
+  };
+
+ // ---------------- USE EFFECTS ----------------
+  useEffect(() => {
+    fetchUser();
+    fetchCart();
+    fetchWishlist();
+    fetchProducts();
+  }, []);
 useEffect(() => {
   const saved = localStorage.getItem("userProfile");
   if (saved) {
@@ -95,7 +128,7 @@ useEffect(() => {
   }
 }, []);
 
-   const values: ContextType = { fetchProducts,user,setUser,  fetchCart, items,setItems, products, setProducts }; 
+   const values: ContextType = { fetchProducts,user,setUser,wishlist,setWishlist, fetchWishlist, fetchCart, items,setItems, products, setProducts }; 
   return (
     <div className="App">
       <myContext.Provider value={values}>
@@ -107,7 +140,7 @@ useEffect(() => {
                   <Route path="/sellerApprove" element={<ApproveSeller/>} />
                   <Route path="/manageUser" element={<ManageUsers/>} />
                   <Route path="/viewOrders" element={<ViewAllOrders/>} />
-
+                  <Route path="/admin/messages" element={<AdminMessages />} />
 
 
 
@@ -118,6 +151,8 @@ useEffect(() => {
                   <Route path="/wishlist" element={<WishlistPage />} />
                   <Route path="/cart" element={<CartPage />} />
                   <Route path="/OrderProcess" element={<OrderProcess />} />
+                  <Route path="/checkout" element={<Checkout />} />
+                  <Route path="/contactus" element={<ContactUs />} />
                   <Route path="/order-details" element={<OrderDetails />} />
 
 
@@ -130,9 +165,22 @@ useEffect(() => {
 
                   <Route path="/" element={<Home/>} />
                   <Route path="/product/:id" element={<ProductCard />} />
+                  <Route path="/manageorders" element={<ManageOrders />} />
+
+                  
                   <Route path="/sellerDashboard" element={<SellerDashboard />} />
 
 
+                {/* 🔑 Profile routes */}
+                <Route path="/userProfile" element={<Profile />} />
+                <Route path="/sellerProfile" element={<Profile />} />
+                <Route path="/adminProfile" element={<Profile />} />
+             <Route path="/info" element={<ProfileInfo />} />
+  <Route path="/orders" element={<ProfileOrders />} />
+  <Route path="/contact" element={<ProfileContact />} />
+  {/* seller/admin specific */}
+  <Route path="my-products" element={<MyProducts />} />
+  {/* <Route path="manage-users" element={<AdminUsers />} /> */}
                   {/* <Route path="/sellerDashboard" element={<SellerDashboard />} /> */}
                 </Routes>
              

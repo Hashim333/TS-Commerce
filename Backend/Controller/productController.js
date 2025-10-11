@@ -71,12 +71,17 @@ const getAllCategory= async (req, res) => {
 
 const getAllProducts = async (req, res) => {
   try {
-    const products = await Product.find().populate('category');
+    const products = await Product.find()
+      .populate("category", "name")  
+      .populate("seller", "name email _id"); 
+
     res.json(products);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error' });
+    console.error("Error fetching products:", error);
+    res.status(500).json({ message: "Server Error" });
   }
 };
+
 
 
 const getProductById=async(req,res)=>{
@@ -166,4 +171,38 @@ const deleteProduct = async (req, res) => {
       res.status(500).json({ message: "Failed to delete product", error: err.message });
     }
   };
-module.exports={createProduct,updateProduct,deleteProduct,getAllProducts,getProductById,getAllCategory,createCategory};
+  
+// ✅ Get products by Category
+const getProductsByCategory = async (req, res) => {
+  try {
+    const { categoryId } = req.params;
+
+    // Find products that belong to this category
+    const products = await Product.find({ category: categoryId }).populate("category", "name _id");
+
+    res.json(products);
+  } catch (err) {
+    console.error("Error fetching products by category:", err);
+    res.status(500).json({ error: "Server error" });
+  }
+};
+
+// Get products by brand
+const getProductsByBrand = async (req, res) => {
+  try {
+    const { brandName } = req.params;
+
+    if (!brandName) {
+      return res.status(400).json({ error: "Brand name is required" });
+    }
+
+    // Find all products that match the brand
+    const products = await Product.find({ brand: brandName });
+
+    res.json(products);
+  } catch (err) {
+    console.error("Error fetching products by brand:", err);
+    res.status(500).json({ error: "Server error" });
+  }
+};
+module.exports={createProduct,updateProduct,deleteProduct,getAllProducts,getProductById,getAllCategory,createCategory,getProductsByCategory,getProductsByBrand};

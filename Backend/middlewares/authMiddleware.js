@@ -63,6 +63,7 @@ const isProductOwnerOrAdmin = async (req, res, next) => {
 };
 
 const nodemailer = require('nodemailer'); 
+const Product = require("../Model/productModel");
 require('dotenv').config(); 
 
 const sendEmail = async (to, subject, text) => {

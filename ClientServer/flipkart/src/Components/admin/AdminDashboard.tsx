@@ -27,11 +27,11 @@ const AdminDashboard: React.FC = () => {
               <Link to="/viewOrders" className="admin-card d-block text-center">✅ View All Orders</Link>
             </div>
             <div className="col-md-4">
-              <Link to="/orders" className="admin-card d-block text-center">✅ View All Orders</Link>
+              <Link to="/admin/messages" className="admin-card d-block text-center">✅ View All Message</Link>
             </div>
-            <div className="col-md-4">
+            {/* <div className="col-md-4">
               <Link to="/orders" className="admin-card d-block text-center">✅ View All Orders</Link>
-            </div>
+            </div>   */}
           </div>
         </div>
 

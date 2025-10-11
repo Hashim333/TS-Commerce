@@ -11,7 +11,7 @@ type Product = {
   image: string;
   description: string;
   category?: { _id: string; name: string };
-  seller?: { _id: string; name: string };
+  seller?: { _id: string; name?: string };
   colors?: { name: string; quantity: number }[];
   sizes?: string[];
 };
@@ -28,6 +28,7 @@ const AdminProductManager: React.FC = () => {
         headers: { Authorization: `Bearer ${localStorage.getItem('authToken')}` }
       });
       setProducts(res.data);
+      console.log("Fetched products:", res.data);
     } catch (err) {
       console.error('Failed to fetch products', err);
     } finally {
@@ -55,7 +56,7 @@ const AdminProductManager: React.FC = () => {
 
   const handleUpdate = async (product: Product) => {
     try {
-      const res = await axios.put(`http://localhost:5000/api/admin/updateProduct/${product._id}`, product, {
+      await axios.put(`http://localhost:5000/api/admin/updateProduct/${product._id}`, product, {
         headers: { Authorization: `Bearer ${localStorage.getItem('authToken')}` }
       });
       alert("✅ Product updated!");
@@ -103,7 +104,11 @@ const AdminProductManager: React.FC = () => {
                     <td>{product.category?.name || 'N/A'}</td>
                     <td>{product.sizes?.join(', ') || 'N/A'}</td>
                     <td>{product.colors?.map(c => `${c.name} (${c.quantity})`).join(', ') || 'N/A'}</td>
-                    <td>{product.seller?.name || 'N/A'}</td>
+                    <td>
+                      {product.seller?.name 
+                        ? product.seller.name 
+                        : product.seller?._id || 'N/A'}
+                    </td>
                     <td>
                       <button className="btn btn-warning me-2" onClick={() => openEditModal(product)}>
                         <FaEdit /> Edit

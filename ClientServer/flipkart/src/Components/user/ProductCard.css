@@ -1,0 +1,135 @@
+/* Product Page Layout */
+.product-details-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-details-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Product Image */
+.product-image-main {
+  border-radius: 12px;
+  object-fit: contain;
+  background: #f9f9f9;
+  padding: 10px;
+  transition: transform 0.4s ease;
+}
+
+.product-image-main:hover {
+  transform: scale(1.05);
+}
+
+/* Wishlist Button */
+.wishlist-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wishlist-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Product Title */
+.product-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+/* Price Styling */
+.product-price {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #28a745;
+  margin-bottom: 15px;
+}
+
+/* Description */
+.product-description {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Sizes Buttons */
+.size-btn {
+  border-radius: 25px;
+  padding: 8px 18px;
+  font-weight: 500;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  transition: all 0.3s ease;
+}
+
+.size-btn:hover {
+  transform: scale(1.05);
+  background: #f2f2f2;
+}
+
+.size-btn.active {
+  background: #000 !important;
+  color: #fff !important;
+  border: 1px solid #000;
+}
+
+/* Color Buttons */
+.color-btn {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.color-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+}
+
+.color-btn.active {
+  border: 2px solid #000;
+}
+
+/* Action Buttons */
+.action-btn {
+  min-width: 150px;
+  height: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Related Products */
+.related-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.related-card img {
+  transition: transform 0.4s ease;
+}
+
+.related-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.related-card:hover img {
+  transform: scale(1.08);
+}

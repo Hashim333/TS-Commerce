@@ -68,7 +68,7 @@ const orderSchema = mongoose.Schema(
     orderStatus: {
       type: String,
       required: true,
-      default: "Pending",
+      default: "Processing",
       enum: [
         "Pending",
         "Processing",

@@ -3,6 +3,7 @@ import { createContext } from 'react';
 
 export interface Product {
   _id: string;
+  product:string;
   name: string;
   brand: string;
   price: number;
@@ -50,12 +51,14 @@ export interface ContextType {
   products: Product[];
   setProducts: React.Dispatch<React.SetStateAction<Product[]>>;
   fetchProducts: () => Promise<void>;
-  
   items :CartItem[];
   user:User | null;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
   setItems:React.Dispatch<React.SetStateAction<CartItem[]>>
   fetchCart: () => Promise<void>;
+   wishlist: string[];
+  setWishlist: React.Dispatch<React.SetStateAction<string[]>>;
+  fetchWishlist: () => Promise<void>;
 }
 
 export const myContext = createContext<ContextType | null>(null);

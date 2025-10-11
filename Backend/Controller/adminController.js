@@ -108,5 +108,25 @@ const getAllOrders = async (req, res) => {
   }
 };
 
+const cancelOrder = async (req, res) => {
+  try {
+    const { orderId } = req.params;
+    const order = await Order.findById(orderId);
 
-module.exports={approveSeller,rejectSeller,banUser,products,getAllUsers,unBanUser,getAdminProducts,deleteProduct,getPendingSellerRequests,getAllOrders};
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
+    }
+
+    order.orderStatus = "Cancelled";
+    order.isDelivered = false; 
+    await order.save();
+
+    res.json({ message: "Order cancelled successfully", order });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+
+module.exports={approveSeller,rejectSeller,banUser,products,getAllUsers,unBanUser,getAdminProducts,deleteProduct,getPendingSellerRequests,getAllOrders,cancelOrder};
